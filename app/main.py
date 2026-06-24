@@ -3,7 +3,7 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-# Store em memoria. Zera quando o processo reinicia.
+# Store em memória. Zera quando o processo reinicia.
 _tarefas: dict[int, dict] = {}
 _proximo_id = 1
 
@@ -30,18 +30,23 @@ def criar(tarefa: TarefaIn):
     _proximo_id += 1
     return nova
 
-
 @app.get("/tarefas")
 def listar_tarefas():
     return list(_tarefas.values())
-
 
 @app.get("/tarefas/{id}")
 def buscar_tarefa(id: int):
     tarefa = _tarefas.get(id)
     if tarefa is None:
-        raise HTTPException(status_code=404, detail="Tarefa nao encontrada")
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
     return tarefa
 
+@app.put("/tarefas/{id}")
+def atualizar_tarefa(id: int, tarefa: TarefaUpdate):
+    if id not in _tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    atualizada = {"id": id, "titulo": tarefa.titulo, "concluida": tarefa.concluida}
+    _tarefas[id] = atualizada
+    return atualizada
 
 
