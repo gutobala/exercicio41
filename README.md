@@ -57,4 +57,4 @@ como valor. O próximo identificador é controlado pela variável `_proximo_id`.
 Quando uma rota recebe um `id` inexistente, a API lança `HTTPException` com
 status `404`, retornando uma resposta clara para indicar que a tarefa não foi
 encontrada. Como o store é em memória, os dados são perdidos sempre que o
-processo da API é reiniciado.
+processo da API é reiniciado. 
